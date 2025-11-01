@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CSS Chessboard with Pieces</title>
+  <h1>Chess Board</h1>
+  <style>
+    :root { --size: 60px; }
+    body {
+      display: grid; place-items: center; min-height: 100vh;
+      background: #f4f5f7; margin: 0; font-family: system-ui, sans-serif;
+    }
+    .board {
+      border: 8px solid #222; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,.15);
+      border-collapse: collapse;
+    }
+    .board tr { height: var(--size); }
+    .board td {
+      width: var(--size);
+      height: var(--size);
+      text-align: center;
+      vertical-align: middle;
+      font-size: 36px;
+      background: #fff; /* light squares */
+    }
+    /* Black squares */
+    .board tr:nth-child(odd)  td:nth-child(even),
+    .board tr:nth-child(even) td:nth-child(odd) {
+      background: #111;  /* black squares */
+      color: white;
+    }
+    /* White squares */
+    .board tr:nth-child(odd) td:nth-child(odd),
+    .board tr:nth-child(even) td:nth-child(even) {
+      color: black;
+    }
+  </style>
+</head>
+<body>
+  <table class="board" aria-label="Chessboard">
+    <tbody>
+      <!-- Row 1: Black major pieces -->
+      <tr>
+        <td>♜</td><td>♞</td><td>♝</td><td>♛</td>
+        <td>♚</td><td>♝</td><td>♞</td><td>♜</td>
+      </tr>
+      <!-- Row 2: Black pawns -->
+      <tr>
+        <td>♟</td><td>♟</td><td>♟</td><td>♟</td>
+        <td>♟</td><td>♟</td><td>♟</td><td>♟</td>
+      </tr>
+      <!-- Row 3 -->
+      <tr>
+        <td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+      <!-- Row 4 -->
+      <tr>
+        <td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+      <!-- Row 5 -->
+      <tr>
+        <td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+      <!-- Row 6 -->
+      <tr>
+        <td></td><td></td><td></td><td></td>
+        <td></td><td></td><td></td><td></td>
+      </tr>
+      <!-- Row 7: White pawns -->
+      <tr>
+        <td>♙</td><td>♙</td><td>♙</td><td>♙</td>
+        <td>♙</td><td>♙</td><td>♙</td><td>♙</td>
+      </tr>
+      <!-- Row 8: White major pieces -->
+      <tr>
+        <td>♖</td><td>♘</td><td>♗</td><td>♕</td>
+        <td>♔</td><td>♗</td><td>♘</td><td>♖</td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
